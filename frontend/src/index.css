@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+/* Custom micro-animations & scrollbars for a premium glassmorphic styling system */
+@layer base {
+  body {
+    @apply bg-slate-900 text-slate-100 antialiased font-sans transition-colors duration-200;
+  }
+}
+
+/* Animations */
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.02);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 3s infinite ease-in-out;
+}
+
+/* Scrollbar tweaks */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-slate-800 rounded hover:bg-slate-700 transition-colors;
+}
